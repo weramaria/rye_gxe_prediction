@@ -1,0 +1,110 @@
+# Configs of main_inputdata_assembly script #
+negativeCoordinatesAllowed: False  # only if data from southern hemisphere is present true
+run_valdata_optimization: True
+
+datasetdir: 'C:/Users/ECKHOFF/OneDrive - KWS SAAT SE/Dokumente/Wera/QG/Projects/connected_seeds/datasets'
+projectPath: "/Rye_yield_pred"
+output_filename: 'training/rye_2012_2024_LOLOYO.csv'
+
+# Variables in phenotypic data for merge with weather data #
+mergeVariables: ['lat','long','year']
+genotypeVar: "EntryName"
+path_envAvg: "data/env_data/glx_output/averaged_envdata/env_averaged_2024.txt"
+
+# 2. Phenotypic data #
+pheno:
+  phenodata_path: "data/pheno/masterfile/yHatCV/"
+  phenodata_filename: "pheno_rye_2012_2024_LOLOYO_CV_fixedRes_blup_paper.csv"
+  multiple_phenoFiles: False
+  phenoPattern: ""
+  exludeEnvsWithoutEnvdata: True
+  create_fixedValdata: True
+  
+# 1. Environmental data #
+aggregation:
+  monthly_agg :  True
+  costume_agg :  False
+  GS_GDD_agg :  False
+  seasonStartMonth: 9
+  startdate: "09-01"
+  enddate: "07-31"
+  windowSize: 7      # in days
+
+# 1.1. Weather data #
+weather:
+  addWeatherdata: True
+  mergedweatherdata_filename: "eu_grid25_weather_2012_2024.txt"
+  weatherParameters: [
+     'air_temp_avg (C)',
+     'air_temp_max (C)', 'air_temp_min (C)',
+     'dew_point_avg (C)', 'dew_point_max (C)','dew_point_min (C)',
+     'cloud_cover_avg (%)', 'cloud_cover_max (%)','cloud_cover_min (%)',
+     'long_wave_radiation_avg (W/m^2)',
+     'long_wave_radiation_max (W/m^2)',
+     'long_wave_radiation_min (W/m^2)','precip_acc_period_adjusted (mm)',
+     'relative_humidity_avg (%)', 'relative_humidity_max (%)',
+     'relative_humidity_min (%)','short_wave_radiation_avg (W/m^2)',
+     'short_wave_radiation_max (W/m^2)',
+     'sunshine_duration (hours)'
+     ]
+
+  multiple_weatherdatafiles: False
+  namePattern: "eu_grid25_weather_2012_2024.txt"
+
+# 1.2. Dynamic Soil data #
+dynamic_soil:
+  addDynSoildata: True
+  mergedsoildata_filename: "eu_grid25_2012_2024_noIncompleteCoor.txt"
+  soilParameters :  ['abs_scaled_paw_soil_moisture_0to10cm (n/a)',
+      'abs_scaled_paw_soil_moisture_0to200cm (n/a)',
+      'normalized_soil_moisture_0to10cm (n/a)',
+      'normalized_soil_moisture_0to200cm (n/a)',
+      'soil_moisture_0to10cm (mm)', 'soil_moisture_0to200cm (mm)',
+      'soil_temp_0to10cm (C)', 'soil_temp_max_0to10cm (C)',
+      'soil_temp_min_0to10cm (C)']
+      
+
+  # Aggregation function of soil #
+  multiple_soildatafiles: False
+  namePatternSoil: "eu_grid25_2012_2024_noIncompleteCoor.txt"
+
+ # 1.3 Static soil data (source soilgrid) #
+# soilgrid data consists out of 5 layers in depths. Every parameters * depth combination is a unique feature.
+# 1) has to be tuned into wide format #
+# 2) coordinates with only missing values have to be deleted #
+# 3) a function needed to decide weather exclude coordinates with missing features or include
+
+static_soil:
+  addStaticSoildata: True
+  filename_soilStat: 'ts_ps_soilgrid_2024_wide.csv'
+  exludeLocWithoutSoilStatdata: True
+  soilStatParameters: ["sand","silt","clay","cec","cfvo","soc","phh2o","wv0010","wv0033","wv1500"]
+  translateSoil: False
+  soilvar: 'Soil'
+
+fixedValData:
+  rm_predictionset: True
+  dropCols: ['TKG','BR', 'EE', 'FN', 'LOh', 'PH', 'RHY', 'SBW', 'SAW',
+                   'MI', 'ERGOT','YellowRipe', 'AZ', 'Soil', 'EntryName_old', 
+                   'LocOld','BreederOld','physTrial','field',]
+  removeYears: [2011]
+  patternsEnvVar: ["soil_moisture_0to10cm (mm)_","normalized_soil_moisture_0to10cm (n/a)_","soil_temp_max_0to10cm (C)_","air_temp_avg (C)_",
+                         "air_temp_max (C)_","air_temp_min (C)_","cloud_cover_avg (%)","cloud_cover_max (%)_","precip_acc_period_adjusted (mm)_",
+                         "relative_humidity_avg (%)_","short_wave_radiation_avg (W/m^2)_","short_wave_radiation_max (W/m^2)_","sunshine_duration (hours)_"]
+  soilVar: ['cec_0-5cm','cec_5-15cm','cec_15-30cm',"clay_0-5cm","clay_5-15cm","clay_15-30cm",
+            "sand_0-5cm","sand_5-15cm","sand_15-30cm","soc_0-5cm","soc_5-15cm",
+            'wv0010_0-5cm','wv0010_5-15cm', 'wv0010_15-30cm',
+            'wv0033_0-5cm','wv0033_5-15cm', 'wv0033_15-30cm',
+            'wv1500_0-5cm','wv1500_5-15cm', 'wv1500_15-30cm',
+            ]
+  cln_fistEnvVar: 'cec_0-5cm'
+  split_percentage: 0.90
+  add_randomValData: false
+  ValLocs: ['arm','sks','luech','hsf','cun','eis','schaf','bjaev','weisd','tlg','fuc','wehn']
+  add_random_valenv: true
+  metaClnList: ['TrialType','Trial','Loc','lat','long','year','env']
+  envDataClnList: []
+  testenv_path: "data/pheno/env_VP_cvlist.csv"
+  random_valenvs: ['jar_2021', 'lage_2017', 'jeleniagÃ³ra_2024', 'klie_2015', 'klept_2020', 'vipp_2015', 'grse1_2018', 'lage_2018', 'boxb_2018', 'kraw_2014', 'vys_2020', 'grobr_2019', 'mer_2014', 'klept_2024', 'wulfs_2019', 'gulzw_2023', 'ohr_2015', 'schu_2019', 'gadeg_2017', 'ruhls_2021', 'gulzw_2021', 'hag_2023', 'sch_2023', 'christ_2019', 'krapu_2022', 'kro_2018', 'sero_2022', 'barut_2023', 'sero_2020', 'christ_2014']
+
+

@@ -1,0 +1,40 @@
+
+
+# Input assembly #
+assemblyCfg_file: "rye_pheno_train_2024_paper_LOYO.yaml"
+
+#LoadData
+file_trainingSet: "data/merged_data/training/pheno_rye_2012_2024_LOLO_kon.csv"
+main_outputfolder: 'results_bin/modelLoop/LOYO_cv_yHatGGE_noll/'
+outputname: "_GDY"
+
+#trainConfigs
+target_arr: ['GDY'] 
+dropColumns: ['psCln','valData','varCV','Breeder','yHatGGE','TrialType_country', "lat_long_year", "lat_long", "lat", "long","latlong","latlong_year","Loc", "station","year", "env","TrialType",'Trial', #'Country', 'Gmain', 'Loc'
+               'true_coordinate', 'residuals','Intercept','Gmain','yHatGL', 'se_yHatGL', 'yHatGY', 'se_yHatGY', 'se_yHatGE', 'yHat_unex', 'se_yHat_unex',
+               'yHatGGL', 'se_yHatGGL','yHatGGY', 'se_yHatGGY', "yHatGE", 'se_yHatGGE', 'yHatL','se_yHatL', 'yHatY', 'se_yHatY', 'yHatE','se_yHatE',
+               'yHat_envUnEx','se_yHat_envUnEx']
+
+#Output
+dOrgColumnIdxEnd: 28
+
+# Model configurations
+models:
+  NNModel:
+    active: true
+    ensemble: true #TODO
+    hyperparam_set: set1
+    nEnsembleRuns: 10
+    nEpochs: 100
+    callback: true
+    runOptuna: false
+  XGBoostModel:
+    active: true
+    ensemble: false
+    hyperparam_set: set1
+    runOptuna: false
+  LightGBMModel:
+    active: true
+    ensemble: false
+    hyperparam_set: set1
+    runOptuna: false

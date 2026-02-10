@@ -1,0 +1,174 @@
+XGBoostModel:
+  set1:
+    # Predict yHatGGE #
+    verbosity: 0
+    lam: 8.77E-05
+    alpha: 7.11E-08
+    max_depth: 10
+    eta: 0.07616422
+    subsample: 0.719157032
+    colsample_bytree: 0.588882135
+    num_boost_round: 100
+    loss_function: "mse" 
+
+  set2:
+    # Predict GDY #
+    verbosity: 0
+    lam: 1.52E-06
+    alpha: 1.51E-05
+    max_depth: 6
+    eta: 0.076552009
+    subsample: 0.690366249
+    colsample_bytree: 0.545358701
+    num_boost_round: 100
+    loss_function: "mse" 
+
+  set3:
+    #  Predict yHatGE # 
+    verbosity: 0
+    lam: 3.10E-06
+    alpha: 0.021957947
+    max_depth: 10
+    eta: 0.026634179
+    subsample: 0.682148242
+    colsample_bytree: 0.730646153
+    num_boost_round: 100
+    loss_function: "mse"
+
+  set4:
+    # Predict GDY with msed loss #
+    verbosity: 0
+    lam: 2.78353808583962E-08
+    alpha: 2.98232206855782
+    max_depth: 10
+    eta: 0.299962509744893
+    subsample: 0.762999563037171
+    colsample_bytree: 0.594490041202035
+    num_boost_round: 1363
+    loss_function: "msed"
+
+
+LightGBMModel:
+  set1:
+    # Predict yHatGGE #
+    lambda_l1: 1.27E-05
+    lambda_l2: 8.15E-08
+    num_leaves: 127
+    feature_fraction: 0.897108553
+    bagging_fraction: 0.961566918
+    bagging_freq: 5
+    min_child_samples: 22
+    max_depth: 19
+    learning_rate: 0.07046131
+    min_data_in_leaf: 20
+    verbose: -1
+    loss_function: "mse"
+
+  set2:
+    # Predict GDY #
+    lambda_l1: 6.23E-08
+    lambda_l2: 4.795731181
+    num_leaves: 174
+    feature_fraction: 0.429813907
+    bagging_fraction: 0.975545696
+    bagging_freq: 7
+    min_child_samples: 87
+    max_depth: 16
+    learning_rate: 0.082638712
+    min_data_in_leaf: 466
+    verbose: -1
+    loss_function: "mse" 
+
+  set3:
+    # Predict yHatGE #
+    lambda_l1: 0.00545416
+    lambda_l2: 0.004800837
+    num_leaves: 191
+    feature_fraction: 0.613003421
+    bagging_fraction: 0.985009204
+    bagging_freq: 2
+    min_child_samples: 34
+    max_depth: 19
+    learning_rate: 0.081634763
+    min_data_in_leaf: 61
+    verbose: -1
+    loss_function: "mse"
+ 
+  set4:
+    # Predict GDY with msed loss #
+    lambda_l1: 3.4315826058363762e-06
+    lambda_l2: 0.5704409737307131
+    num_leaves: 205
+    feature_fraction: 0.7396849032115981
+    bagging_fraction: 0.8707172018381458
+    bagging_freq: 1
+    min_child_samples: 76
+    max_depth: 11
+    learning_rate: 0.06786063568227654
+    min_data_in_leaf: 27
+    verbose: -1
+    num_boost_round: 1122
+    loss_function: "msed"
+
+
+NNModel:
+  set1:
+    ## Hyper parameters for yHatGGE 
+    n_neurons_layer_1: 1648
+    n_neurons_layer_2: 806
+    n_neurons_layer_3: 101
+    n_neurons_layer_4: 168
+    n_neurons_layer_5: 169
+    dropout_rate_1: 0.344510188
+    dropout_rate_2: 0.270592016
+    learning_rate: 0.000777421
+    l2_reg1: 1.83E-06
+    l2_reg2: 1.34E-06
+    batch_size: 2048 
+    loss_function: "mse"
+
+  set2:
+    # Hyper parameters for yHatGE
+    n_neurons_layer_1: 1227
+    n_neurons_layer_2: 1349
+    n_neurons_layer_3: 256
+    n_neurons_layer_4: 216
+    n_neurons_layer_5: 300
+    dropout_rate_1: 0.330804681
+    dropout_rate_2: 0.22132853
+    learning_rate: 0.000335259
+    l2_reg1: 1.12E-06
+    l2_reg2: 1.68E-06
+    batch_size: 8192
+    loss_function: "mse"
+
+  set3:
+    # Hyper parameters for GDY #
+    n_neurons_layer_1: 1893
+    n_neurons_layer_2: 460
+    n_neurons_layer_3: 168
+    n_neurons_layer_4: 125
+    n_neurons_layer_5: 194
+    dropout_rate_1: 0.38230205499008024
+    dropout_rate_2: 0.5242028520986235
+    learning_rate: 0.005394549931299942
+    l2_reg1: 4.194030900008128e-06
+    l2_reg2: 2.3917718661012356e-06
+    batch_size: 16384
+    loss_function: "mse"
+ 
+  set4:
+    ## Hyper parameters for GDY with MSED loss
+    n_neurons_layer_1: 1021
+    n_neurons_layer_2: 1297
+    n_neurons_layer_3: 152
+    n_neurons_layer_4: 340
+    n_neurons_layer_5: 279
+    dropout_rate_1: 0.2479
+    dropout_rate_2: 0.1746
+    learning_rate: 0.000797
+    l2_reg1: 1.2754E-06
+    l2_reg2: 0.0020307286
+    batch_size: 4096
+    loss_function: "msed"
+  
