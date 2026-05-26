@@ -56,7 +56,7 @@ def compute_msed(y_true, y_pred):
 
 # Re-define the toy sets with labels
 toy_sets = [
-    ("Absolut shift", [60, 90, 110], [80, 110, 130]),
+    ("Absolute shift", [60, 90, 110], [80, 110, 130]),
     ("Shrinkage", [60, 90, 110], [75, 85, 95]),
     ("Scatter", [60, 90, 110], [80, 82, 100]),
     ("Rank change", [60, 90, 110], [90, 60, 110]),
